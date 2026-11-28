@@ -1,0 +1,6 @@
+{
+	"name": "GeosUITweaks",
+	"description": "Small changes to the game's interface",
+	"website_url": "https://github.com/uuid-rocks/geos-dsp-mods/tree/main/mods/GeosUITweaks",
+	"dependencies": ["xiaoye97-BepInEx-5.4.17"]
+}

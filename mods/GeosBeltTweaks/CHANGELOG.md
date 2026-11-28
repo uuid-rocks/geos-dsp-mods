@@ -1,5 +1,23 @@
 # @repo/dsp-mod-geosbelttweaks
 
+## 0.8.0
+
+### Minor Changes
+
+- 987fb2d: feat: aim ground belts at their build height on raised terrain
+  
+  Set `AimBeltsAtBuildHeight = false` to restore the game's default mouse aiming.
+
+### Patch Changes
+
+- da3d90a: fix: correct the README and setting descriptions for the base building pause and the keys that have no on/off setting
+- 6ac2d9a: fix: point DSP mod sync, documentation, and Thunderstore source links to uuid-rocks/geos-dsp-mods
+  
+  The public sync waits for pull request checks and merges the verified commit.
+- 2d23781: test: click belts onto raised terrain in game to check aiming at belt height
+  
+  `scenarios/BeltBuildHeight.cs` runs in the DSP for Mac probe. It places belts with controlled clicks, then fails if aiming at belt height moves a belt end away from the pointer or stops a placed end from snapping.
+
 ## 0.7.1
 
 ### Patch Changes

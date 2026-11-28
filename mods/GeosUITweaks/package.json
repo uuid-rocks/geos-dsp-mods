@@ -1,0 +1,13 @@
+{
+	"name": "@repo/dsp-mod-geosuitweaks",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Small changes to the game's interface",
+	"sideEffects": false,
+	"scripts": {
+		"build": "runx build dotnet-dsp"
+	},
+	"devDependencies": {
+		"@repo/tools": "workspace:*"
+	}
+}

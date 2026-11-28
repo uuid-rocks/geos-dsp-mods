@@ -1,0 +1,13 @@
+{
+	"name": "@repo/dsp-mod-factoryundo",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Undo and redo for building, dismantling, and upgrading",
+	"sideEffects": false,
+	"scripts": {
+		"build": "runx build dotnet-dsp"
+	},
+	"devDependencies": {
+		"@repo/tools": "workspace:*"
+	}
+}

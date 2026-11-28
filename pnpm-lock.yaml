@@ -188,7 +188,25 @@ importers:
         specifier: workspace:*
         version: link:../../packages/tools
 
+  mods/FactoryUndo:
+    devDependencies:
+      '@repo/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+
   mods/GeosBeltTweaks:
+    devDependencies:
+      '@repo/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+
+  mods/GeosPerformance:
+    devDependencies:
+      '@repo/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
+
+  mods/GeosUITweaks:
     devDependencies:
       '@repo/tools':
         specifier: workspace:*

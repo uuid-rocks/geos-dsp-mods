@@ -1,5 +1,14 @@
 # @repo/dsp-mod-quicksave
 
+## 0.2.1
+
+### Patch Changes
+
+- da3d90a: fix: correct the README and setting descriptions for quicksaves
+- 6ac2d9a: fix: point DSP mod sync, documentation, and Thunderstore source links to uuid-rocks/geos-dsp-mods
+  
+  The public sync waits for pull request checks and merges the verified commit.
+
 ## 0.2.0
 
 ### Minor Changes

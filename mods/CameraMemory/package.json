@@ -1,6 +1,6 @@
 {
 	"name": "@repo/dsp-mod-cameramemory",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"private": true,
 	"description": "Saves your camera angle and zoom with each save and restores them when you load it",
 	"sideEffects": false,
