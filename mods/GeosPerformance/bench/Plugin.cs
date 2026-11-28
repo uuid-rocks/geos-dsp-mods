@@ -331,6 +331,9 @@ namespace GeosPerfBench
                     case "optrevert":
                         UIRoot.instance.optionWindow.OnRevertButtonClick(int.Parse(a[1], Inv));
                         break;
+                    case "optthreads":
+                        UIRoot.instance.optionWindow.OnAdvancedSettingClick(0);
+                        break;
                     case "optapply":
                         UIRoot.instance.optionWindow.OnApplyClick(0);
                         break;
@@ -369,6 +372,20 @@ namespace GeosPerfBench
                         {
                             var o = DSPGame.globalOption;
                             o.parallelThreadCount = int.Parse(a[1], Inv);
+                            DSPGame.globalOption = o;
+                            GameMain.logic.threadController.ApplyGameOption(o);
+                            break;
+                        }
+                    case "barrier":
+                        {
+                            var o = DSPGame.globalOption;
+                            o.threadBarrierStrategy = new BarrierWaitingStrategy
+                            {
+                                frameForceEventWait = a[1] == "1",
+                                frameSpinCountThreshold = int.Parse(a[2], Inv),
+                                phaseForceEventWait = a[3] == "1",
+                                phaseSpinCountThreshold = int.Parse(a[4], Inv),
+                            };
                             DSPGame.globalOption = o;
                             GameMain.logic.threadController.ApplyGameOption(o);
                             break;

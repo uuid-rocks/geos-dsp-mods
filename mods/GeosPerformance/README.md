@@ -21,6 +21,10 @@ On the same planet with 4x MSAA, the busiest views ran at 86 fps at a Video Reso
 
 Text that floats in the world, such as the tooltip over a vein, renders with the world.
 
+## Game setting worth changing
+
+In the game's settings, open Gameplay, press Advanced next to the multithreading settings, and set **Thread frame waiting strategy** to **Event Waiting**. With the default Mixed Waiting, the game's worker threads keep spinning after each simulation tick, which slows the main thread that draws the frame. On the 50,000-building planet, Event Waiting raised the frame rate from 67 to 91 fps in a zoomed-out view and from 76 to 104 fps while flying, with the simulation still at 60 ticks per second.
+
 ## Settings
 
 Settings are in `BepInEx/config/com.geostyx.dsp.geosperformance.cfg` and apply immediately.
