@@ -24,9 +24,11 @@ namespace GeosPerformance
             _cullCargo = Config.Bind("Rendering", "CullCargo", true, "Draw only the items on belts that the camera can see.");
             _cullBelts = Config.Bind("Rendering", "CullBelts", true, "Draw only the belts that the camera can see.");
             _distantItemShadows = Config.Bind("Rendering", "DistantItemShadows", false, "Draw shadows of items on belts more than about 120 m away. Their shadows are a few pixels across, and drawing them costs about 10 fps in a large factory.");
+            RenderScaleOption.Setting = Config.Bind("Rendering", "RenderScale", 1f, new ConfigDescription("Resolution the world renders at, as a fraction of the screen resolution. The UI always renders at the screen resolution. Also in the game's video settings.", new AcceptableValueRange<float>(0.5f, 1f)));
             _cullCargo.SettingChanged += (_, _) => ApplySettings();
             _cullBelts.SettingChanged += (_, _) => ApplySettings();
             _distantItemShadows.SettingChanged += (_, _) => ApplySettings();
+            RenderScaleOption.Setting.SettingChanged += (_, _) => ApplySettings();
             ApplySettings();
 
             _harmony = new Harmony(MyPluginInfo.PLUGIN_GUID);
@@ -37,11 +39,14 @@ namespace GeosPerformance
                 _harmony.PatchAll(typeof(FrameCulling));
                 _harmony.PatchAll(typeof(Picking));
                 _harmony.PatchAll(typeof(AnimUploads));
+                _harmony.PatchAll(typeof(RenderScaleOption));
                 EntityCulling.Patch(_harmony);
                 FrameCulling.Install(Logger);
+                RenderScale.Install(this);
             }
             catch
             {
+                RenderScale.Uninstall();
                 FrameCulling.Uninstall();
                 _harmony.UnpatchSelf();
                 _harmony = null;
@@ -56,6 +61,7 @@ namespace GeosPerformance
             BeltCulling.Enabled = _cullBelts.Value && !_failed;
             EntityCulling.Enabled = !_failed;
             CargoCulling.DistantShadows = _distantItemShadows.Value;
+            RenderScale.Scale = RenderScaleOption.Setting.Value;
         }
 
         /// <summary>Turns culling off for the session after an unexpected failure, leaving the saved settings alone.</summary>
@@ -83,6 +89,7 @@ namespace GeosPerformance
 
         private void OnDestroy()
         {
+            RenderScale.Uninstall();
             FrameCulling.Uninstall();
             _harmony?.UnpatchSelf();
             _harmony = null;
