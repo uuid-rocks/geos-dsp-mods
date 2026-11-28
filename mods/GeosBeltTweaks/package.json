@@ -1,6 +1,6 @@
 {
 	"name": "@repo/dsp-mod-geosbelttweaks",
-	"version": "0.7.1",
+	"version": "0.8.0",
 	"private": true,
 	"description": "Quality-of-life tweaks for building belts",
 	"sideEffects": false,

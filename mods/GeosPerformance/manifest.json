@@ -1,0 +1,6 @@
+{
+	"name": "GeosPerformance",
+	"description": "Higher frame rates in large factories",
+	"website_url": "https://github.com/uuid-rocks/geos-dsp-mods/tree/main/mods/GeosPerformance",
+	"dependencies": ["xiaoye97-BepInEx-5.4.17"]
+}
