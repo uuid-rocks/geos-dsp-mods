@@ -237,6 +237,18 @@ namespace GeosPerfBench
                     case "camera":
                         SetMember(GameCamera.main, a[1], a[2]);
                         break;
+                    case "config":
+                        {
+                            var entry = BepInEx.Bootstrap.Chainloader.PluginInfos[a[1]].Instance.Config[a[2], a[3]];
+                            entry.BoxedValue = Parse(a[4], entry.SettingType);
+                            break;
+                        }
+                    case "configdump":
+                        {
+                            var entry = BepInEx.Bootstrap.Chainloader.PluginInfos[a[1]].Instance.Config[a[2], a[3]];
+                            File.AppendAllText(Path.Combine(_dir, "config.txt"), $"{a[4]} {a[2]}.{a[3]}={entry.BoxedValue}\n");
+                            break;
+                        }
                     case "rts":
                         {
                             var poser = GameCamera.instance.rtsPoser;
@@ -297,9 +309,50 @@ namespace GeosPerfBench
                             {
                                 var path = c.name;
                                 for (var t = c.transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
-                                sb.AppendLine($"{path} enabled={c.enabled} rt={(c.targetTexture ? c.targetTexture.name + " " + c.targetTexture.width + "x" + c.targetTexture.height + " " + c.targetTexture.format : "screen")} mask={c.cullingMask:X} clear={c.clearFlags} depthMode={c.depthTextureMode} components={string.Join(",", c.GetComponents<Component>().Select(x => x.GetType().Name))}");
+                                sb.AppendLine($"{path} enabled={c.enabled} depth={c.depth} rect={c.rect} pixels={c.pixelWidth}x{c.pixelHeight} hdr={c.allowHDR} msaa={c.allowMSAA} dynres={c.allowDynamicResolution} rt={(c.targetTexture ? c.targetTexture.name + " " + c.targetTexture.width + "x" + c.targetTexture.height + " " + c.targetTexture.format : "screen")} mask={c.cullingMask:X} clear={c.clearFlags} depthMode={c.depthTextureMode} buffers={c.commandBufferCount} components={string.Join(",", c.GetComponents<Component>().Select(x => x.GetType().Name))}");
                             }
+                            foreach (var cv in UnityEngine.Object.FindObjectsOfType<Canvas>())
+                                if (cv.isRootCanvas)
+                                    sb.AppendLine($"canvas {cv.name} layer={cv.gameObject.layer} active={cv.isActiveAndEnabled} mode={cv.renderMode} camera={(cv.worldCamera ? cv.worldCamera.name : "-")} order={cv.sortingOrder} scale={cv.scaleFactor} pixelPerfect={cv.pixelPerfect}");
+                            sb.AppendLine($"device={SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceVersion} screen={Screen.width}x{Screen.height} mode={Screen.fullScreenMode} msaa={QualitySettings.antiAliasing} uiLayout={UICanvasScalerHandler.uiLayoutHeight}");
                             File.WriteAllText(Path.Combine(_dir, "cams.txt"), sb.ToString());
+                            break;
+                        }
+                    case "options":
+                        {
+                            var w = UIRoot.instance.optionWindow;
+                            if (bool.Parse(a[1])) w._Open();
+                            else w._Close();
+                            break;
+                        }
+                    case "optslider":
+                        UIRoot.instance.optionWindow.GetComponentsInChildren<UnityEngine.UI.Slider>(true).First(x => x.name == a[1]).value = float.Parse(a[2], Inv);
+                        break;
+                    case "optrevert":
+                        UIRoot.instance.optionWindow.OnRevertButtonClick(int.Parse(a[1], Inv));
+                        break;
+                    case "optapply":
+                        UIRoot.instance.optionWindow.OnApplyClick(0);
+                        break;
+                    case "optcancel":
+                        UIRoot.instance.optionWindow.OnCancelClick(0);
+                        break;
+                    case "uitree":
+                        {
+                            var sb = new StringBuilder();
+                            void Dump(Transform t, int depth)
+                            {
+                                var rt = t as RectTransform;
+                                var text = t.GetComponent<UnityEngine.UI.Text>();
+                                sb.Append(' ', depth * 2).Append(t.name).Append(t.gameObject.activeSelf ? "" : " (off)");
+                                if (rt != null) sb.Append($" pos={rt.anchoredPosition} size={rt.sizeDelta} anchors={rt.anchorMin}-{rt.anchorMax}");
+                                if (text != null) sb.Append($" text=\"{text.text}\"");
+                                sb.Append(" [").Append(string.Join(",", t.GetComponents<Component>().Where(c => c is not Transform).Select(c => c.GetType().Name))).AppendLine("]");
+                                foreach (Transform child in t) Dump(child, depth + 1);
+                            }
+                            var root = a.Length > 1 ? UnityEngine.Object.FindObjectsOfType<Canvas>().First(c => c.name == a[1].Replace('_', ' ')).transform : UIRoot.instance.optionWindow.transform;
+                            Dump(root, 0);
+                            File.WriteAllText(Path.Combine(_dir, $"uitree-{root.name}.txt"), sb.ToString());
                             break;
                         }
                     case "globals":
@@ -330,7 +383,8 @@ namespace GeosPerfBench
                         }
                     case "comp":
                         {
-                            var c = GameCamera.main.GetComponent(a[1]) as Behaviour;
+                            var cam = a.Length > 3 ? Camera.allCameras.First(x => x.name == a[3].Replace('_', ' ')) : GameCamera.main;
+                            var c = cam.GetComponent(a[1]) as Behaviour;
                             if (c != null) c.enabled = bool.Parse(a[2]);
                             else Logger.LogWarning($"no component {a[1]}");
                             break;

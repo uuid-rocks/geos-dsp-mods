@@ -4,6 +4,11 @@
 # SAVE=NAME copies that save from the game's save folder to the bench save first.
 set -euo pipefail
 
+# The game stops drawing frames, and the run stalls, once the display turns off for being idle.
+if command -v kde-inhibit >/dev/null; then
+	kde-inhibit --power --screenSaver tail --pid=$$ -f /dev/null >/dev/null 2>&1 &
+fi
+
 out=$1
 commands=$2
 perf_dll=${3:-}
@@ -56,6 +61,16 @@ Uncapped = ${UNCAPPED:-true}
 EOF
 
 rm -rf "$results"
+# The settings window's Apply saves the game's options, which every profile shares.
+game_options="${game_saves%/Save}/options.xml"
+cp "$game_options" "$saves/options.xml"
+restore_options() {
+	pkill -x DSPGAME.exe || true
+	while pgrep -x DSPGAME.exe >/dev/null; do sleep 1; done
+	cp "$saves/options.xml" "$game_options"
+}
+trap restore_options EXIT
+trap 'exit 1' INT TERM
 mkdir -p "$out"
 rm -f "$out"/*-frames.csv "$out"/*.png "$out"/*.txt "$out"/LogOutput.log
 "$HOME/.local/share/Steam/steam.sh" -applaunch 1366540 --doorstop-enable true \
