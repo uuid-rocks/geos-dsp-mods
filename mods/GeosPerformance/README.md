@@ -4,7 +4,7 @@ Higher frame rates in large factories.
 
 The game draws every belt and every item on a belt across the whole planet, several times each frame, even the ones behind the planet or off screen. GeosPerformance draws only the ones the camera can see, skips the shadows of distant items on belts, which are a few pixels across, and moves other drawing work off the game's main thread.
 
-On a 50,000-building planet with 88,000 items on belts, the frame rate went from 56–90 fps to 87–118 fps, depending on the view.
+On a 50,000-building planet with 88,000 items on belts, the frame rate went from 56–90 fps to 85–118 fps, depending on the view. [How GeosPerformance works](https://dsp.jhands.dev/mods/geosperformance/how-it-works/) shows how each cost was found and measured.
 
 ## Render scale
 
