@@ -390,6 +390,21 @@ namespace GeosPerfBench
                             GameMain.logic.threadController.ApplyGameOption(o);
                             break;
                         }
+                    case "affinity":
+                        {
+                            var o = DSPGame.globalOption;
+                            o.autoThreadStrategy = a[1] == "auto";
+                            if (!o.autoThreadStrategy)
+                            {
+                                var s = o.threadAffinityStrategy;
+                                s.mainThreadStrategyHybrid = (ThreadAffinityStrategy.EMainThreadStrategyHybrid)Enum.Parse(typeof(ThreadAffinityStrategy.EMainThreadStrategyHybrid), a[1]);
+                                s.workerThreadStrategyHybrid = (ThreadAffinityStrategy.EWorkerThreadStrategyHybrid)Enum.Parse(typeof(ThreadAffinityStrategy.EWorkerThreadStrategyHybrid), a[2]);
+                                o.threadAffinityStrategy = s;
+                            }
+                            DSPGame.globalOption = o;
+                            GameMain.logic.threadController.ApplyGameOption(o);
+                            break;
+                        }
                     case "threadinfo":
                         {
                             var tc = GameMain.logic.threadController;

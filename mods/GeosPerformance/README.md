@@ -2,28 +2,22 @@
 
 Higher frame rates in large factories.
 
-The game draws every belt and every item on a belt across the whole planet, several times each frame, even the ones behind the planet or off screen. GeosPerformance draws only the ones the camera can see, plus the ones whose shadows it can see. It also skips the shadows of items on belts more than about 120 m away, which are a few pixels across.
+The game draws every belt and every item on a belt across the whole planet, several times each frame, even the ones behind the planet or off screen. GeosPerformance draws only the ones the camera can see, skips the shadows of distant items on belts, which are a few pixels across, and moves other drawing work off the game's main thread.
 
-It also takes work off the game's main thread without changing what you see:
-
-- Buildings are culled on background threads, with the same rules the game uses, so batches with nothing in view are skipped instead of drawn empty.
-- Belts, items and buildings are drawn only into the shadow cascades their shadows reach.
-- The building under the mouse cursor is found without testing every collider nearby in full.
-- Building animations are uploaded to the GPU only after the factory has updated them.
-
-On a 50,000-building planet with 88,000 items on belts, the frame rate went from 56–90 fps to 87–118 fps while the game runs, depending on the view (RTX 4070 Laptop, i7-13700HX, 1920×1280).
+On a 50,000-building planet with 88,000 items on belts, the frame rate went from 56–90 fps to 87–118 fps, depending on the view.
 
 ## Render scale
 
-Render Scale, under Video Resolution in the game's video settings, renders the world at a fraction of the screen resolution while the UI and its text stay at the screen resolution. Set Video Resolution to your monitor's resolution and lower Render Scale for more frames per second. Lowering Video Resolution instead blurs the UI too, because the monitor stretches the whole image.
+Render Scale, under Video Resolution in the game's video settings, renders the world at a lower resolution while the UI and its text stay sharp. Set Video Resolution to your monitor's resolution and lower Render Scale for more frames per second. Lowering Video Resolution instead blurs the UI too. At 67%, the busiest view on the same planet went from 56 to 95 fps on a 2560×1600 screen.
 
-On the same planet with 4x MSAA, the busiest views ran at 86 fps at a Video Resolution of 1920×1280, 56 fps at 2560×1600, and 95 fps at 2560×1600 with Render Scale at 67% (RTX 4070 Laptop on a 2560×1600 screen).
+## Game settings worth changing
 
-Text that floats in the world, such as the tooltip over a vein, renders with the world.
+In the game's settings, open Gameplay and press Advanced next to the multithreading settings.
 
-## Game setting worth changing
+- Set **Thread frame waiting strategy** to **Event Waiting**. This gave about a third more fps on the same planet.
+- If your Intel CPU has efficiency cores (12th generation or newer), press **Customized**, then set **Main thread binding strategy** to **Binds first P-core (Exclusively)** and **Worker thread binding strategy** to **Each thread binds each P-core in turn**. This keeps the game off the slower efficiency cores, and gave about 6% more fps.
 
-In the game's settings, open Gameplay, press Advanced next to the multithreading settings, and set **Thread frame waiting strategy** to **Event Waiting**. With the default Mixed Waiting, the game's worker threads keep spinning after each simulation tick, which slows the main thread that draws the frame. On the 50,000-building planet, Event Waiting raised the frame rate from 67 to 91 fps in a zoomed-out view and from 76 to 104 fps while flying, with the simulation still at 60 ticks per second.
+Neither change slowed the factory simulation.
 
 ## Settings
 
@@ -38,4 +32,4 @@ Settings are in `BepInEx/config/com.geostyx.dsp.geosperformance.cfg` and apply i
 
 ## Compatibility
 
-A mod that changes how belts, items on belts or buildings are drawn may conflict, and so may a mod that renders the main camera into its own texture while Render Scale is below 100%. If belts or items stop showing, turn off `CullBelts` or `CullCargo`.
+A mod that changes how belts, items on belts or buildings are drawn may conflict, and so may a mod that changes where the main camera draws its image while Render Scale is below 100%. If belts or items stop showing, turn off `CullBelts` or `CullCargo`. If the world looks wrong with Render Scale below 100%, set it back to 100%.
