@@ -2,13 +2,15 @@
 
 Higher frame rates in large factories.
 
-The game draws every belt and every item on a belt across the whole planet, several times each frame, even the ones behind the planet or off screen. GeosPerformance draws only the ones the camera can see, skips the shadows of distant items on belts, which are a few pixels across, and moves other drawing work off the game's main thread.
+GeosPerformance stops the game from drawing belts and items on belts that are off screen or behind the planet, skips the work the game does for buildings you can't see, and moves other drawing work off the game's main thread. On a 50,000-building planet with 88,000 items on belts, that took the frame rate from 56–90 fps to 85–118 fps, depending on the view. [How GeosPerformance works](https://dsp.jhands.dev/mods/geosperformance/how-it-works/) shows how each cost was found and measured.
 
-On a 50,000-building planet with 88,000 items on belts, the frame rate went from 56–90 fps to 85–118 fps, depending on the view. [How GeosPerformance works](https://dsp.jhands.dev/mods/geosperformance/how-it-works/) shows how each cost was found and measured.
+It works as soon as it's installed, and the game looks the same, except that items on belts more than about 120 m away cast no shadow. `DistantItemShadows` turns those shadows back on.
+
+It also adds Render Scale, a slider in the video settings that renders the world at a lower resolution while the UI and its text stay sharp.
 
 ## Render scale
 
-Render Scale, under Video Resolution in the game's video settings, renders the world at a lower resolution while the UI and its text stay sharp. Set Video Resolution to your monitor's resolution and lower Render Scale for more frames per second. Lowering Video Resolution instead blurs the UI too. At 67%, the busiest view on the same planet went from 56 to 95 fps on a 2560×1600 screen.
+Find Render Scale (50–100%) under Video Resolution in the game's video settings, or set `RenderScale` in the config. Set Video Resolution to your monitor's resolution and lower Render Scale for more frames per second. Lowering Video Resolution instead blurs the UI too. At 67%, the busiest view on the same planet went from 56 to 95 fps on a 2560×1600 screen.
 
 ## Game settings worth changing
 
