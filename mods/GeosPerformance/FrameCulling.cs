@@ -180,8 +180,8 @@ namespace GeosPerformance
         {
             var transform = cam.transform;
             float turn = Quaternion.Angle(_baseRot, transform.rotation) + Mathf.Abs(cam.fieldOfView - _baseFov);
-            // Blueprint mode shifts the projection sideways, and a turn then moves the edges unevenly.
             return turn <= _widen && (transform.position - _baseEye).magnitude <= _slack && Mathf.Approximately(cam.aspect, _baseAspect)
+                // Blueprint mode shifts the projection sideways, and a turn then moves the edges unevenly.
                 && cam.projectionMatrix.m02 == 0f;
         }
 

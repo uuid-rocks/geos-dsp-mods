@@ -462,9 +462,9 @@ namespace GeosPerfBench
             }
         }
 
-        /// <param name="target">An instance, or a <see cref="Type"/> for a static member.</param>
         private static object Parse(string value, Type type) => type.IsEnum ? Enum.Parse(type, value) : Convert.ChangeType(value, type, Inv);
 
+        /// <param name="target">An instance, or a <see cref="Type"/> for a static member.</param>
         private static void SetMember(object target, string name, string value)
         {
             var type = target as Type ?? target.GetType();

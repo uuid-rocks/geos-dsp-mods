@@ -66,7 +66,6 @@ namespace FactoryUndo
         {
             Recorder.EndFrame();
 
-            // A held build button means a tool is mid-drag.
             if (
                 VFInput.inputing
                 || !GameMain.isRunning
@@ -76,6 +75,7 @@ namespace FactoryUndo
                 || GameMain.inOtherScene
                 || GameMain.mainPlayer.respawning
                 || VFInput.inFullscreenGUI
+                // A held build button means a tool is mid-drag.
                 || VFInput._buildConfirm.pressing
             )
             {
