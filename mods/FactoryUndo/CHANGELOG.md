@@ -1,5 +1,11 @@
 # @repo/dsp-mod-factoryundo
 
+## 0.1.1
+
+### Patch Changes
+
+- bba32a0: chore: move misplaced comments and docstrings onto the lines they explain
+
 ## 0.1.0
 
 ### Minor Changes
