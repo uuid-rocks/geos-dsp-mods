@@ -1,30 +1,22 @@
 # Geo's DSP Mods
 
-Mods for Dyson Sphere Program, released under the [MIT license](LICENSE).
+Source for Geo's Dyson Sphere Program mods, released under the [MIT license](LICENSE). Install them from [Thunderstore](https://thunderstore.io/c/dyson-sphere-program/p/Geostyx/).
 
-- [Geo's Belt Tweaks](mods/GeosBeltTweaks/README.md)
+- [CameraMemory](mods/CameraMemory/README.md): Saves your camera angle and zoom with each save and restores them when you load it
+- [FactoryUndo](mods/FactoryUndo/README.md): Undo and redo for building, dismantling, and upgrading
+- [GeosBeltTweaks](mods/GeosBeltTweaks/README.md): Adds half-grid snapping, sloped belt starts, height and tier matching, and whole-belt chain upgrades
+- [GeosPerformance](mods/GeosPerformance/README.md): Higher frame rates in large factories
+- [GeosUITweaks](mods/GeosUITweaks/README.md): Small changes to the game's interface
+- [QuickSave](mods/QuickSave/README.md): Quicksave and quickload hotkeys
 
-## Development
+This repository is a read-only copy of a private one, updated automatically, so pull requests can't be merged here. Issues are welcome.
 
-Install Bun, pnpm, the .NET 10 SDK, and `zip`, then run:
+## Build
+
+With the .NET 10 SDK:
 
 ```sh
-pnpm install
-bun run check
-bun turbo build
+dotnet build mods/QuickSave/QuickSave.csproj -c Release
 ```
 
-Each mod's validated Thunderstore ZIP is written to `mods/<mod>/dist/<mod>.zip`. NuGet supplies
-compile references; builds do not require the game installed. `DysonSphereProgram.GameLibs` comes
-from a private GitHub Packages feed, so restoring requires `NUGET_GITHUB_TOKEN` set to a classic PAT
-with `read:packages` access to the `uuid-rocks` packages.
-
-## Releases
-
-Mod source and assets under `mods/` are synchronized from a private repository through pull
-requests. This repository owns everything else.
-
-CI reads `NUGET_GITHUB_TOKEN` and `THUNDERSTORE_TOKEN` from the `geos-dsp-mods` Infisical project
-through GitHub OIDC; only `main` can read `THUNDERSTORE_TOKEN`. Merging to `main` uploads versions
-missing from Thunderstore to the `Geostyx` namespace. Bump both `.csproj` and `manifest.json` versions to release.
-Locally, `bun run release` uses `TCLI_AUTH_TOKEN` with Thunderstore CLI 0.2.4 installed.
+`DysonSphereProgram.GameLibs` comes from a private NuGet feed, so a build needs `NUGET_GITHUB_TOKEN` set to a token that can read it.
