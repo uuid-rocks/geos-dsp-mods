@@ -3,6 +3,7 @@ import { crc32, deflateSync } from 'node:zlib'
 import { fmt } from 'llm-tools'
 import { assert, test as baseTest, describe, expect, vi } from 'vitest'
 
+import { getRepoRoot } from '../core/repo-paths'
 import { validateDspIcon } from './dsp'
 
 import type { PackageJson } from '../workspace/package-json'
@@ -363,6 +364,7 @@ describe.concurrent('DSP archive validation', { timeout: 60_000 }, () => {
 		const [bun, sdks] = await Promise.all([
 			$`bun -p process.execPath`.quiet().text(),
 			$`${dotnet} --list-sdks`.quiet().text(),
+			fs.copy(path.join(getRepoRoot(), 'global.json'), path.join(project, 'global.json')),
 			fs.writeFile(path.join(project, 'Example.csproj'), '<Project Sdk="Microsoft.NET.Sdk" />'),
 			fs.writeFile(
 				path.join(project, 'package.json'),
