@@ -19,4 +19,4 @@ With the .NET 10 SDK:
 dotnet build mods/QuickSave/QuickSave.csproj -c Release
 ```
 
-`DysonSphereProgram.GameLibs` comes from a private NuGet feed, so a build needs `NUGET_GITHUB_TOKEN` set to a token that can read it.
+`DysonSphereProgram.GameLibs` comes from a private NuGet feed, so a build needs `DEPOT_TOKEN` set to a token that can read it.
